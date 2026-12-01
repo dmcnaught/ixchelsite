@@ -6,7 +6,7 @@ const path = require('path');
 const ALBUM_604 = 'https://photos.google.com/share/AF1QipMrVd-0QfXWTY7KpD_XyWHqmu3KBbphRxJBhB-5Y09r_KpN84_So1okDrXGy2rbAg?key=RmlMZzNhV1dsSmpMOUQyQWM0Z1JhbExXb1U0Q213';
 const ALBUM_603 = 'https://photos.google.com/share/AF1QipO5sLXyzDPHqah8T5AacjehbwCwQl22XOV4R9cmAg5BQCxzg5pne_MqTtPUOi48VA?key=a002SVY1MmQzZkpRejlmN2pTaExMMEl3NnIzYldB';
 
-const imgDir = path.join('/Users/duncanmcnaught/ai/ixchelsite', 'images');
+const imgDir = path.join('/Users/duncanmcnaught/github/dmcnaught/ixchelsite', 'images');
 if (!fs.existsSync(imgDir)){
     fs.mkdirSync(imgDir, { recursive: true });
 }
