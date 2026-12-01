@@ -833,8 +833,15 @@ async function main() {
             }
 
             // Check 2: Global sanity check (abort if drop is >15 reservations or >20% of total)
+            // Exclude past months that have rolled off the front of the 12-month scrape window.
+            const allOutputMonths = ROOMS.flatMap(room =>
+                Object.keys(output.rooms[room] || {}).map(d => d.substring(0, 7))
+            );
+            const firstScrapedMonth = allOutputMonths.length > 0 ? allOutputMonths.sort()[0] : '';
             const oldReservedCount = ROOMS.reduce((sum, room) =>
-                sum + Object.values(oldData.rooms[room] || {}).filter(v => v === 'reserved').length, 0);
+                sum + Object.entries(oldData.rooms[room] || {})
+                    .filter(([date, v]) => v === 'reserved' && date.substring(0, 7) >= firstScrapedMonth)
+                    .length, 0);
             const newReservedCount = ROOMS.reduce((sum, room) =>
                 sum + Object.values(output.rooms[room] || {}).filter(v => v === 'reserved').length, 0);
             console.log(`\nReservation sanity check: old=${oldReservedCount}, new=${newReservedCount}`);
