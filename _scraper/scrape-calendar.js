@@ -899,7 +899,13 @@ async function main() {
                     let isChanged = false;
                     let emailLine = "";
 
-                    if (oldStatus && oldStatus !== status) {
+                    if (!oldStatus && status === 'reserved') {
+                        isChanged = true;
+                        emailLine = `• ${formattedDate}: new date added as RESERVED`;
+                        if (newDetails.length > 0) {
+                            emailLine += `\n    New: ${newDetails.join(', ')}`;
+                        }
+                    } else if (oldStatus && oldStatus !== status) {
                         isChanged = true;
                         emailLine = `• ${formattedDate}: changed from ${oldStatus.toUpperCase()} to ${status.toUpperCase()}`;
                         if (status === 'reserved' && newDetails.length > 0) {
