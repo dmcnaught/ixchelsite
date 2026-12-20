@@ -68,10 +68,3 @@ jobs:
           to: ${{ secrets.MAIL_USERNAME }}
           from: Ixchel Calendar Bot <${{ secrets.MAIL_USERNAME }}>
           body: file://_scraper/email_summary.txt
-      - name: Upload debug screenshot on failure
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: debug-screenshot
-          path: _scraper/debug.png
-          retention-days: 7
