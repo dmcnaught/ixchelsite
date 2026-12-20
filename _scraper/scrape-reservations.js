@@ -6,7 +6,7 @@ const CALENDAR_URL = 'https://ixchelcalendar.com';
 const LOGIN_URL = `${CALENDAR_URL}/login`;
 const ADMIN_URL = `${CALENDAR_URL}/admin`;
 const ROOMS = ['2603', '2604'];
-const MONTHS_TO_SCRAPE = 12;
+const MONTHS_TO_SCRAPE = 13;
 const OUTPUT_PATH = path.join(__dirname, '..', 'js', 'availability.json');
 
 async function login(page, email, password) {

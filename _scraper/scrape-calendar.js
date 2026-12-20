@@ -8,7 +8,7 @@ const CALENDAR_URL = 'https://ixchelcalendar.com';
 const LOGIN_URL = `${CALENDAR_URL}/login`;
 const ADMIN_URL = `${CALENDAR_URL}/admin`;
 const ROOMS = ['2603', '2604'];
-const MONTHS_TO_SCRAPE = 12;
+const MONTHS_TO_SCRAPE = 13;
 const OUTPUT_PATH = path.join(__dirname, '..', 'js', 'availability.json');
 const DETAILS_PATH = path.join(__dirname, '..', 'js', 'availability_details.enc');
 
@@ -833,7 +833,7 @@ async function main() {
             }
 
             // Check 2: Global sanity check (abort if drop is >15 reservations or >20% of total)
-            // Exclude past months that have rolled off the front of the 12-month scrape window.
+            // Exclude past months that have rolled off the front of the 13-month scrape window.
             const allOutputMonths = ROOMS.flatMap(room =>
                 Object.keys(output.rooms[room] || {}).map(d => d.substring(0, 7))
             );
